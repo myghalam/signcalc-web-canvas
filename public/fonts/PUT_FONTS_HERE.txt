@@ -1,0 +1,5 @@
+Place font files here:
+- Peyda-Black.ttf
+- Montserrat-Black.ttf
+(Optional UI)
+- Vazirmatn-Regular.ttf

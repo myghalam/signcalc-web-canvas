@@ -1,0 +1,114 @@
+/* UI font: system stack (fast, works everywhere). Optional: add Vazirmatn-Regular.ttf and uncomment @font-face */
+:root{
+  --border:#e5e7eb;
+  --text:#111827;
+  --muted:#6b7280;
+  --blue:#2563eb;
+  --blue-soft:#eff6ff;
+  --card:#ffffff;
+  --bg:#ffffff;
+}
+
+html, body { height: 100%; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/*
+@font-face{
+  font-family: VazirmatnUI;
+  src: url('/fonts/Vazirmatn-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+body{ font-family: VazirmatnUI, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+*/
+
+.container{ max-width: 1040px; margin: 0 auto; padding: 14px; }
+.header{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.brand{ font-weight:900; font-size:18px; }
+.sub{ font-size:12px; color:var(--muted); }
+
+.card{ border:1px solid var(--border); border-radius:16px; padding:14px; background:var(--card); }
+.grid2{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+@media (max-width: 760px){ .grid2{ grid-template-columns: 1fr; } }
+
+.field{ display:flex; flex-direction:column; gap:6px; }
+.label{ font-size:12px; color:#374151; font-weight:800; }
+.input, .select{
+  height:44px; border:1px solid var(--border); border-radius:12px;
+  padding: 0 12px; font-size:14px; background:#fff;
+}
+.row{ display:flex; gap:10px; align-items:center; }
+
+.btn{
+  height:48px; border-radius:14px; border:1px solid var(--border);
+  background:#fff; font-weight:900; font-size:14px; padding: 0 14px;
+}
+.btnPrimary{
+  background: var(--blue); color:#fff; border:none;
+}
+.btnPrimary:disabled{ opacity:0.6; }
+
+.pill{ display:inline-flex; gap:8px; align-items:center; font-size:12px; color:var(--muted); }
+.stepHdr{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.stepTitle{ font-weight:900; font-size:16px; }
+
+.note{ margin-top:10px; font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* Preview */
+.previewWrap{ border:1px solid var(--border); border-radius:16px; padding:10px; }
+.previewTop{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.previewTitle{ font-weight:900; }
+.preview svg{ width:100%; height:auto; display:block; }
+
+/* Canvas editor modal */
+.modalBg{
+  position:fixed; inset:0; background: rgba(17,24,39,0.55);
+  display:flex; align-items:center; justify-content:center; padding:12px; z-index:50;
+}
+.modal{
+  width:min(1100px, 100%);
+  background:#fff; border-radius:18px; overflow:hidden; border:1px solid var(--border);
+}
+.modalHdr{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 12px; border-bottom:1px solid var(--border);
+}
+.modalHdr b{ font-size:14px; }
+.modalBody{
+  display:grid; grid-template-columns: 1.6fr 1fr; gap:0;
+}
+@media (max-width: 900px){
+  .modalBody{ grid-template-columns: 1fr; }
+}
+.canvasPane{ padding:12px; border-left:1px solid var(--border); }
+@media (max-width: 900px){ .canvasPane{ border-left:none; border-top:1px solid var(--border);} }
+.stage{
+  width:100%;
+  background:#f9fafb;
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  touch-action: none;
+}
+.stageInner{ position:relative; width:100%; aspect-ratio: 3 / 2; } /* overridden inline */
+.stageSvg{ position:absolute; inset:0; width:100%; height:100%; }
+.stageOverlay{ position:absolute; inset:0; }
+.handleBox{
+  position:absolute; border:2px dashed rgba(37,99,235,0.9); border-radius:12px;
+  background: rgba(37,99,235,0.06);
+}
+.overlayBar{
+  position:absolute; display:flex; gap:8px; align-items:center;
+  background:#fff; border:1px solid var(--border); border-radius:999px;
+  padding:6px 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+.iconBtn{
+  width:34px; height:34px; border-radius:10px; border:1px solid var(--border); background:#fff;
+  font-weight:900;
+}
+.small{ font-size:12px; color:var(--muted); }
+hr.sep{ border:none; border-top:1px solid var(--border); margin:12px 0; }
